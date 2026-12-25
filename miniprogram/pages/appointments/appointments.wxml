@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="appt-hero">
+    <view class="note">受理、提醒与取消规则都会在这里显示。</view>
+    <view class="appt-count">{{all.length}} 次</view>
+  </view>
+
+  <scroll-view wx:if="{{bound}}" class="tab-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="chip-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="chip {{tab === item.key ? 'active' : ''}}"
+        data-tab="{{item.key}}"
+        bindtap="switchTab"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <view wx:for="{{[1, 2]}}" wx:key="*this" class="skeleton-card">
+      <view class="sk-row">
+        <view class="sk-avatar"></view>
+        <view class="sk-lines">
+          <view class="sk-line sk-w60"></view>
+          <view class="sk-line sk-w40"></view>
+        </view>
+      </view>
+      <view class="sk-line sk-w80"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!bound}}" class="card bind-card">
+    <view class="empty-icon-box">
+      <image src="/images/icons/ic-calendar-aux.png" />
+    </view>
+    <view class="empty-title">绑定身份后查看预约</view>
+    <view class="empty-text">预约、取消和授权都绑定在一个昵称下。真实姓名和手机号可以稍后填写。</view>
+    <button class="btn btn-primary bind-btn" bindtap="goBind">先绑定身份</button>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty">
+    <view class="empty-icon-box">
+      <image src="/images/icons/ic-calendar-aux.png" />
+    </view>
+    <view class="empty-title">这里还没有预约</view>
+    <view class="empty-text">可以从咨询师列表选择一个合适的时段，提交后会等待咨询师受理。</view>
+    <button class="btn btn-primary empty-btn" bindtap="goCounselors">去看看咨询师</button>
+  </view>
+
+  <block wx:else>
+    <view wx:for="{{list}}" wx:key="id" class="card">
+      <view class="row between appt-head">
+        <view class="row grow">
+          <view class="avatar avatar-sm">{{item.initials}}</view>
+          <view class="appt-person">
+            <view class="row">
+              <text class="appt-name">{{item.counselorName}}</text>
+              <text class="appt-title">{{item.counselorTitle}}</text>
+            </view>
+            <view class="appt-slot">{{item.slotText}}</view>
+          </view>
+        </view>
+        <text class="status {{item.statusClass}}">{{item.statusLabel}}</text>
+      </view>
+
+      <view wx:if="{{item.demand}}" class="appt-demand">
+        <text class="appt-label">我的诉求</text>
+        <text class="appt-demand-text">{{item.demand}}</text>
+      </view>
+
+      <view wx:if="{{item.rejectReason}}" class="appt-reason">
+        未受理原因：{{item.rejectReason}}
+      </view>
+      <view wx:if="{{item.cancelReason}}" class="appt-reason">
+        取消原因：{{item.cancelReason}}
+      </view>
+
+      <view wx:if="{{item.showConsent}}" class="consent-row">
+        <view class="grow">
+          <view class="consent-title">允许咨询师查看情绪摘要</view>
+          <view class="consent-sub">未授权时，咨询师只能看到预约诉求。</view>
+        </view>
+        <switch
+          checked="{{item.consentGranted}}"
+          color="#3F6B58"
+          data-counselor-id="{{item.counselorId}}"
+          bindchange="toggleConsent"
+        />
+      </view>
+
+      <view class="appt-foot">
+        <text class="appt-created">提交于 {{item.createdAt}}</text>
+        <view class="appt-actions">
+          <button
+            wx:if="{{item.canCancel}}"
+            class="btn btn-outline btn-sm"
+            data-id="{{item.id}}"
+            bindtap="cancel"
+          >取消</button>
+          <button
+            wx:if="{{item.canCancel}}"
+            class="btn btn-ghost btn-sm"
+            data-id="{{item.id}}"
+            data-counselor-id="{{item.counselorId}}"
+            bindtap="reschedule"
+          >改约</button>
+          <button
+            wx:if="{{item.canNote}}"
+            class="btn btn-primary btn-sm"
+            data-id="{{item.id}}"
+            bindtap="viewNote"
+          >查看纪要</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

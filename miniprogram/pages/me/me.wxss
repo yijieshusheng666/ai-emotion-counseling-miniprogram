@@ -1,0 +1,158 @@
+/* ---------- 个人资料卡 ---------- */
+.profile-top {
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.profile-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bound-tag {
+  flex-shrink: 0;
+  height: var(--sz-1);
+  padding: 0 var(--sp-2);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-full);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-micro);
+  line-height: 1;
+}
+
+.bound-tag.bound {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+/* 只在「未绑定 → 已绑定」那一次播放，表示状态确实发生了变化 */
+.bound-tag.pop {
+  animation: tag-pop var(--dur-3) var(--ease);
+}
+
+@keyframes tag-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-sub {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+.bind-btn {
+  width: 100%;
+  margin-top: var(--sp-4);
+}
+
+.profile-card .stat-row {
+  margin-top: var(--sp-5);
+}
+
+/* ---------- 最近预约：状态放在眉题行，主信息独占整行 ---------- */
+.next-card {
+  margin: 0 var(--gutter) var(--sp-5);
+  padding: var(--sp-4);
+  background: var(--paper-1);
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--r-card);
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.next-card:active {
+  background: var(--paper-2);
+}
+
+.next-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.next-label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  letter-spacing: 3rpx;
+  color: var(--ink-3);
+}
+
+.next-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.next-main {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-head);
+  line-height: var(--lh-head);
+  font-weight: 600;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.next-sub {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+/* ---------- 菜单：通栏细线列表，内容落在页面线 ---------- */
+.menu-group {
+  margin-bottom: var(--sp-6);
+}
+
+.menu-title {
+  padding: 0 var(--gutter) var(--sp-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  letter-spacing: 3rpx;
+  color: var(--ink-3);
+}
+
+.menu-icon {
+  width: var(--sz-3);
+  height: var(--sz-3);
+  border-radius: var(--r-full);
+  background: var(--paper-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-icon.danger-icon {
+  background: var(--danger-soft);
+}

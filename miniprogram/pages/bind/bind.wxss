@@ -1,0 +1,38 @@
+.required {
+  color: var(--danger);
+}
+
+.save-btn {
+  margin-top: var(--sp-5);
+}
+
+/* ---------- 隐私说明：细线提示条，不套底板 ---------- */
+.privacy-card {
+  margin: var(--sp-4) var(--gutter) 0;
+  padding: var(--sp-3);
+  border-radius: var(--r-3);
+  background: var(--brand-soft);
+}
+
+.privacy-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.privacy-title-icon {
+  width: var(--sz-1);
+  height: var(--sz-1);
+  flex-shrink: 0;
+}
+
+.privacy-text {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--brand-deep);
+}

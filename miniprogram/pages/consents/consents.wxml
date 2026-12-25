@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="page-hero">
+    <view class="page-hero-sub">授权后，咨询师可以在预约摘要中看到你的情绪趋势与风险历史；未授权时只能看到预约诉求。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">正在加载授权信息…</view>
+
+  <view wx:elif="{{!bound}}" class="card bind-card">
+    <view class="empty-icon-box"><image src="/images/icons/ic-shield-aux.png" /></view>
+    <view class="empty-title">绑定身份后管理授权</view>
+    <view class="empty-text">授权按咨询师单独设置，你可以随时撤回。</view>
+    <button class="btn btn-primary bind-btn" bindtap="goBind">先绑定身份</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{counselorNames.length}}" class="card">
+      <view class="h3">授权给咨询师</view>
+      <picker mode="selector" range="{{counselorNames}}" value="{{counselorIndex}}" bindchange="onCounselor">
+        <view class="picker-row">
+          <text class="grow">{{counselorNames[counselorIndex]}}</text>
+          <text class="chev">›</text>
+        </view>
+      </picker>
+      <button class="btn btn-primary btn-block grant-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="grantSelected">
+        允许查看情绪摘要
+      </button>
+      <view class="hint">授权范围仅限预约摘要中的情绪趋势与风险历史，不包含完整对话。</view>
+    </view>
+
+    <view class="section-head">
+      <view class="h2">已设置的授权</view>
+      <text class="note">{{list.length}} 位咨询师</text>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <view class="empty-icon-box"><image src="/images/icons/ic-shield-aux.png" /></view>
+      <view class="empty-title">还没有授权记录</view>
+      <view class="empty-text">你可以在预约卡片中开启授权，也可以使用上方选择器添加。</view>
+    </view>
+
+    <view wx:for="{{list}}" wx:key="id" class="card consent-card">
+      <view class="grow">
+        <view class="consent-name">{{item.counselorName}}</view>
+        <view class="consent-scope">授权范围：情绪摘要与风险历史</view>
+        <view class="consent-time">更新于 {{item.updatedAt}}</view>
+      </view>
+      <switch
+        checked="{{item.granted}}"
+        color="#3F6B58"
+        data-counselor-id="{{item.counselorId}}"
+        bindchange="toggle"
+      />
+    </view>
+  </block>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": " ",
+  "disableScroll": true,
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "sos-entry": "/components/sos-entry/index"
+  }
+}

@@ -1,0 +1,149 @@
+/* ---------- 咨询师资料卡 ---------- */
+.profile-top {
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.profile-title {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+.tag-row {
+  margin-top: var(--sp-2);
+}
+
+.method-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.method-row .note {
+  margin-right: var(--sp-3);
+}
+
+.method {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-2);
+  margin-right: var(--sp-3);
+}
+
+/* ---------- 简介文本 ---------- */
+.bio-text {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+
+/* ---------- 时段选择：两列网格，间距统一 --sp-2 ---------- */
+.slot-group {
+  margin-top: var(--sp-4);
+}
+
+.slot-date {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.slot-date-main {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.slot-weekday {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.slot {
+  width: calc(50% - var(--sp-1));
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-w) solid var(--rule-2);
+  border-radius: var(--r-inset);
+  transition: background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.slot:active {
+  background: var(--paper-2);
+}
+
+.slot.active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.slot-time {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-left {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.slot.active .slot-left {
+  color: var(--brand-deep);
+}
+
+.privacy-note {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+/* ---------- 底部操作栏 ---------- */
+.bottom-info {
+  margin-bottom: var(--sp-2);
+}
+
+.selected-text {
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-1);
+}
+
+.confirm-btn {
+  width: 100%;
+}
+
+.retry-btn {
+  margin-top: var(--sp-5);
+}

@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/chat/chat",
+    "pages/mood/mood",
+    "pages/counselors/counselors",
+    "pages/appointments/appointments",
+    "pages/me/me",
+    "pages/counselor-detail/counselor-detail",
+    "pages/appointment-result/appointment-result",
+    "pages/bind/bind",
+    "pages/notifications/notifications",
+    "pages/consents/consents",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F1EDE5",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "AI-MINDCARE",
+    "backgroundColor": "#F1EDE5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6B6358",
+    "selectedColor": "#3F6B58",
+    "backgroundColor": "#FCFAF6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "陪伴",
+        "iconPath": "images/tab-chat.png",
+        "selectedIconPath": "images/tab-chat-active.png"
+      },
+      {
+        "pagePath": "pages/mood/mood",
+        "text": "情绪",
+        "iconPath": "images/tab-mood.png",
+        "selectedIconPath": "images/tab-mood-active.png"
+      },
+      {
+        "pagePath": "pages/counselors/counselors",
+        "text": "咨询师",
+        "iconPath": "images/tab-counselor.png",
+        "selectedIconPath": "images/tab-counselor-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="about-hero">
+    <view class="about-badge"><image class="about-badge-ico" src="/images/icons/ic-sparkle-white.png" /></view>
+    <view class="h1">AI-MINDCARE</view>
+    <view class="about-sub">基于 AI 情绪识别与对话陪伴的心理咨询预约</view>
+    <view class="about-version">v{{version}}</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">这是什么</view>
+    <view class="about-text">
+      AI-MINDCARE 提供匿名 AI 对话陪伴、情绪日记、咨询师浏览与预约、咨询前提醒与危机支持资源。咨询师、危机干预专员与管理员使用 Web 端工作台。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="h3">AI 的边界</view>
+    <view class="about-text">
+      AI 陪伴助手不是真人咨询师，不能提供诊断、治疗或药物建议。它会根据文字识别情绪与风险，但识别结果可能不准确。涉及危机时，请优先联系真人专业人士。
+    </view>
+  </view>
+
+  <view class="card emergency-card">
+    <view class="h3">紧急支持</view>
+    <view class="about-text">如果你或身边的人正处于危险中，请立即寻求帮助。</view>
+    <view class="call-row">
+      <view class="call-info">
+        <view class="call-title">全国心理援助热线</view>
+        <view class="call-number">{{hotline}}</view>
+      </view>
+      <button class="btn btn-danger btn-sm" data-phone="{{hotline}}" bindtap="call">拨打</button>
+    </view>
+    <view class="call-row">
+      <view class="call-info">
+        <view class="call-title">急救电话</view>
+        <view class="call-number">{{emergency}}</view>
+      </view>
+      <button class="btn btn-danger btn-sm" data-phone="{{emergency}}" bindtap="call">拨打</button>
+    </view>
+    <view class="about-text small">也可以前往就近公立医院急诊科，或联系校心理健康中心值班电话。</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">隐私与数据</view>
+    <view class="about-text">
+      对话、咨询纪要、风险片段、真实姓名与手机号加密保存。未授权时，咨询师看不到你的情绪摘要与风险记录。
+    </view>
+    <view class="about-text">
+      你可以在“我的”中查看授权、导出本人数据或删除全部对话与个人记录。删除后，风险事件只保留去标识化的等级与状态。
+    </view>
+    <view class="about-text small">
+      审计日志按机构要求保留操作元数据，不记录对话内容。
+    </view>
+  </view>
+
+  <view class="foot-note">如对数据或预约有疑问，请联系校心理健康中心。</view>
+</view>

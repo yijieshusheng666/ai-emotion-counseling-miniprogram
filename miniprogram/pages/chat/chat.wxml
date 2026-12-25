@@ -1,0 +1,215 @@
+<view class="chat-page">
+  <view class="chat-top">
+    <image class="avatar avatar-ai" src="/images/bear.png" mode="aspectFill" />
+    <view class="grow">
+      <view class="chat-title">AI 陪伴</view>
+      <view class="chat-sub">在线 · 24 小时都在</view>
+    </view>
+    <sos-entry mode="inline" />
+    <view class="clear-btn" bindtap="clearChat">清空</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="chat-skeleton">
+    <view class="sk-row">
+      <view class="sk-avatar"></view>
+      <view class="sk-lines">
+        <view class="sk-line sk-w60"></view>
+        <view class="sk-line sk-w80"></view>
+      </view>
+    </view>
+    <view class="sk-row sk-row-right">
+      <view class="sk-lines">
+        <view class="sk-line sk-w60"></view>
+      </view>
+    </view>
+    <view class="sk-row">
+      <view class="sk-avatar"></view>
+      <view class="sk-lines">
+        <view class="sk-line sk-w80"></view>
+        <view class="sk-line sk-w40"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-box">
+    <view class="empty-icon-box danger"><image src="/images/icons/ic-wifi-off.png" /></view>
+    <view class="empty-title">暂时没有连上</view>
+    <view class="empty-text">{{error}}</view>
+    <button class="btn btn-primary btn-sm retry-btn" bindtap="retry">重新连接</button>
+  </view>
+
+  <scroll-view
+    wx:else
+    class="msg-scroll"
+    scroll-y
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    scroll-with-animation="{{false}}"
+    scroll-top="{{scrollTop}}"
+  >
+    <view class="msg-inner">
+      <view wx:if="{{historyCrisis}}" class="history-crisis">
+        <view class="history-crisis-title">这次会话出现过紧急支持提示</view>
+        <view class="muted">如果你此刻仍有伤害自己的念头，请先联系下方热线或身边可信任的人。</view>
+        <view class="crisis-actions">
+          <button class="btn btn-danger btn-sm" data-phone="{{historyCrisis.hotline}}" bindtap="makeCall">拨打热线</button>
+          <button class="btn btn-outline btn-sm" bindtap="goCounselors">预约咨询</button>
+        </view>
+      </view>
+
+      <view wx:if="{{messages.length === 0}}" class="welcome">
+        <view class="home-hero">
+          <image class="home-bear" src="/images/bear.png" mode="aspectFill" />
+          <view class="home-title">随时在，慢慢说</view>
+          <view class="home-sub">今天，想和我说说什么？</view>
+          <view class="home-online">在线 · 24 小时都在</view>
+        </view>
+
+        <view class="feature-row">
+          <view class="feature-card">
+            <image class="feature-icon" src="/images/icons/ic-clock-primary.png" />
+            <view class="feature-title">随时在线</view>
+            <view class="feature-desc">不用预约</view>
+          </view>
+          <view class="feature-card">
+            <image class="feature-icon" src="/images/icons/ic-heart-primary.png" />
+            <view class="feature-title">温和回应</view>
+            <view class="feature-desc">不评判</view>
+          </view>
+          <view class="feature-card">
+            <image class="feature-icon" src="/images/icons/ic-shield-primary.png" />
+            <view class="feature-title">隐私保护</view>
+            <view class="feature-desc">安心说</view>
+          </view>
+        </view>
+
+        <view wx:if="{{topics.length}}" class="topic-wrap">
+          <view class="topic-label">可以选这样说</view>
+          <view
+            wx:for="{{topics}}"
+            wx:key="title"
+            class="topic-chip"
+            data-prompt="{{item.prompt}}"
+            bindtap="useTopic"
+          >
+            <view class="grow">
+              <view class="topic-title">{{item.title}}</view>
+              <view class="topic-prompt">{{item.prompt}}</view>
+            </view>
+            <text class="chev">›</text>
+          </view>
+        </view>
+
+        <button class="btn btn-primary btn-block home-start" bindtap="startChat">开始对话 →</button>
+        <view class="home-secondary" bindtap="goMood">看看情绪日记</view>
+        <view class="home-notice">AI 陪伴不能替代专业诊断；如需紧急帮助，请拨打 12356 或 120。</view>
+      </view>
+
+      <block wx:for="{{messages}}" wx:key="key">
+        <view wx:if="{{item.showTime}}" class="time-sep">{{item.timeText}}</view>
+
+        <view id="msg-{{item.key}}" class="msg-row {{item.isUser ? 'msg-user' : ''}} {{item.isNew ? 'msg-new' : ''}}">
+          <image wx:if="{{!item.isUser}}" class="avatar avatar-ai" src="/images/bear.png" mode="aspectFill" />
+          <view class="bubble-wrap">
+            <view class="bubble {{item.isUser ? 'bubble-user' : 'bubble-ai'}} {{item.error ? 'bubble-error' : ''}}">
+              <view wx:if="{{item.pending && !item.content}}" class="typing">
+                <view class="dot"></view>
+                <view class="dot"></view>
+                <view class="dot"></view>
+              </view>
+              <block wx:else>
+                <text user-select="{{true}}">{{item.content}}</text>
+                <view wx:if="{{item.pending}}" class="cursor"></view>
+              </block>
+            </view>
+
+            <view wx:if="{{item.error && !item.content}}" class="retry-row">
+              <text>没有发送成功</text>
+              <text class="retry-link" bindtap="retrySend">重试</text>
+            </view>
+
+            <view wx:if="{{item.meta && !item.isUser}}" class="meta-row">
+              <view wx:if="{{item.meta.emotionCategory}}" class="emo-pill">
+                <view class="emo-dot {{item.meta.emotionClass}}"></view>
+                <text class="emo-name">{{item.meta.emotionCategory}}</text>
+                <view class="emo-bar">
+                  <view class="emo-bar-fill {{item.meta.emotionClass}}" style="width: {{item.meta.intensity}}%"></view>
+                </view>
+                <text class="emo-num">{{item.meta.intensity}}</text>
+              </view>
+              <text wx:if="{{item.meta.riskLevel}}" class="risk {{item.meta.riskClass}}">{{item.meta.riskLabel}}</text>
+            </view>
+
+            <view wx:if="{{item.crisisCard}}" class="crisis-card">
+              <view class="crisis-why">
+                我注意到你提到了伤害自己的念头。这超出了我能陪伴的范围，但你可以马上找到真人支持。
+              </view>
+              <view class="crisis-title">{{item.crisisCard.title}}</view>
+              <view class="crisis-line">心理援助热线：{{item.crisisCard.hotline}}</view>
+              <view class="crisis-line">校内支持：{{item.crisisCard.campusAddress}}</view>
+              <view class="crisis-line">{{item.crisisCard.campusPhone}}</view>
+              <view class="crisis-line crisis-emergency">{{item.crisisCard.emergency}}</view>
+              <view class="crisis-actions">
+                <button class="btn btn-danger btn-sm" data-phone="{{item.crisisCard.hotline}}" bindtap="makeCall">拨打热线</button>
+                <button class="btn btn-outline btn-sm" bindtap="goCounselors">预约咨询</button>
+              </view>
+            </view>
+
+            <view wx:if="{{item.selfHelp.length}}" class="self-help">
+              <view class="self-help-title">可以先试试</view>
+              <view wx:for="{{item.selfHelp}}" wx:for-item="tip" wx:key="*this" class="self-help-item">· {{tip}}</view>
+            </view>
+
+            <view wx:if="{{item.recommendAppointment}}" class="recommend" bindtap="goCounselors">
+              <text class="grow">如果愿意，可以预约一次专业咨询</text>
+              <text class="chev">›</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view id="bottom-anchor" class="bottom-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <view class="composer">
+    <view wx:if="{{suggestions.length && !suggestClosed}}" class="suggest-row">
+      <scroll-view class="suggest-scroll" scroll-x show-scrollbar="{{false}}">
+        <view class="suggest-list">
+          <view
+            wx:for="{{suggestions}}"
+            wx:key="*this"
+            class="suggest-chip"
+            data-prompt="{{item}}"
+            bindtap="useTopic"
+          >{{item}}</view>
+        </view>
+      </scroll-view>
+      <view class="suggest-close" bindtap="closeSuggest">×</view>
+    </view>
+
+    <view class="composer-box">
+      <textarea
+        class="composer-input"
+        value="{{input}}"
+        placeholder="写下此刻的感受…"
+        placeholder-class="placeholder"
+        maxlength="2000"
+        auto-height="{{true}}"
+        adjust-position="{{true}}"
+        cursor-spacing="24"
+        confirm-type="send"
+        show-confirm-bar="{{false}}"
+        focus="{{inputFocus}}"
+        bindinput="onInput"
+        bindconfirm="send"
+      />
+      <button
+        class="send-btn {{sending || !input ? '' : 'send-btn-active'}}"
+        disabled="{{sending || !input}}"
+        bindtap="send"
+      ><image class="send-ico" src="{{sending || !input ? '/images/icons/ic-arrow-up-muted.png' : '/images/icons/ic-arrow-up-white.png'}}" />发送</button>
+    </view>
+    <view class="composer-tip">AI 陪伴不能替代专业诊断 · 如有紧急危险请拨打 120</view>
+  </view>
+</view>

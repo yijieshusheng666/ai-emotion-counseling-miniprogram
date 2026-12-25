@@ -1,0 +1,111 @@
+<view class="page page-with-fab">
+  <view class="page-hero">
+    <view class="page-hero-title">找到适合你的咨询师</view>
+    <view class="page-hero-sub">按擅长领域和可约日期筛选。首次预约前可先查看咨询师简介与咨询取向。</view>
+  </view>
+
+  <view class="filter-block">
+    <view class="filter-label">可约日期</view>
+    <scroll-view class="filter-scroll" scroll-x show-scrollbar="{{false}}">
+      <view class="date-strip">
+        <view
+          wx:for="{{dateOptions}}"
+          wx:key="value"
+          class="date-item {{item.value === date ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectDate"
+        >
+          <text class="date-week">{{item.week}}</text>
+          <text class="date-day">{{item.day}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="filter-label">擅长领域</view>
+    <scroll-view class="filter-scroll" scroll-x show-scrollbar="{{false}}">
+      <view class="chip-row">
+        <view
+          wx:for="{{expertiseOptions}}"
+          wx:key="*this"
+          class="chip {{(item === '全部' && !expertise) || item === expertise ? 'active' : ''}}"
+          data-value="{{item}}"
+          bindtap="selectExpertise"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="skeleton-card">
+      <view class="sk-row">
+        <view class="sk-avatar"></view>
+        <view class="sk-lines">
+          <view class="sk-line sk-w60"></view>
+          <view class="sk-line sk-w40"></view>
+        </view>
+      </view>
+      <view class="sk-line sk-w80"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-box">
+    <view class="empty-icon-box danger">
+      <image src="/images/icons/ic-alert-danger.png" />
+    </view>
+    <view class="empty-title">加载失败</view>
+    <view class="empty-text">{{error}}</view>
+    <button class="btn btn-ghost btn-sm retry-btn" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="result-head">
+      <text class="note">共 {{counselors.length}} 位咨询师</text>
+      <text wx:if="{{expertise || date}}" class="clear-link" bindtap="clearFilters">清除筛选</text>
+    </view>
+
+    <view wx:if="{{counselors.length === 0}}" class="empty">
+      <view class="empty-icon-box">
+        <image src="/images/icons/ic-users-aux.png" />
+      </view>
+      <view class="empty-title">这个条件下暂时没有可约时段</view>
+      <view class="empty-text">可以换一个日期或领域看看，新的排班也会陆续开放。</view>
+    </view>
+
+    <view
+      wx:for="{{counselors}}"
+      wx:key="id"
+      class="card card-tap"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="row counselor-top">
+        <view class="avatar avatar-lg">{{item.initials}}</view>
+        <view class="grow">
+          <view class="counselor-name-row">
+            <text class="counselor-name">{{item.name}}</text>
+            <text class="counselor-title">{{item.title}}</text>
+          </view>
+          <view class="tag-row">
+            <text wx:for="{{item.expertiseShown}}" wx:for-item="tag" wx:key="*this" class="tag tag-soft">{{tag}}</text>
+            <text wx:if="{{item.expertiseMore > 0}}" class="tag">+{{item.expertiseMore}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="method-row">
+        <text wx:for="{{item.methods}}" wx:for-item="method" wx:key="*this" class="method">{{method}}</text>
+      </view>
+
+      <view class="counselor-foot">
+        <view class="grow">
+          <view wx:if="{{item.nextLabel}}" class="next-slot">最近可约 {{item.nextLabel}}</view>
+          <view wx:else class="next-slot none">近期暂无可约时段</view>
+          <view class="available-count">未来 7 天可约 {{item.availableCount}} 个时段</view>
+        </view>
+        <text class="detail-link">查看 ›</text>
+      </view>
+    </view>
+  </block>
+
+  <sos-entry />
+</view>

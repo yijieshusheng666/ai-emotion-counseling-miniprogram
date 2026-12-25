@@ -1,0 +1,63 @@
+/* ---------- 授权选择器 ---------- */
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding: 0 var(--sp-3);
+  height: var(--ctl-md);
+  background: var(--paper-2);
+  border-radius: var(--r-inset);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-1);
+}
+
+.grant-btn {
+  margin-top: var(--sp-4);
+}
+
+.hint {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+/* ---------- 授权列表 ---------- */
+.consent-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.consent-name {
+  font-size: var(--fs-head);
+  line-height: var(--lh-head);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.consent-scope {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+}
+
+.consent-time {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+/* ---------- 未绑定引导 ---------- */
+.bind-card {
+  margin-top: var(--sp-5);
+  text-align: center;
+}
+
+.bind-btn {
+  margin-top: var(--sp-5);
+}

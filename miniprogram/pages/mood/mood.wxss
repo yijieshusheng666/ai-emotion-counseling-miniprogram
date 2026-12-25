@@ -1,0 +1,661 @@
+/* ---------- 情绪色：分布条用色，与情绪名同时出现 ---------- */
+.face-happy {
+  --fill: var(--emo-happy);
+}
+
+.face-calm {
+  --fill: var(--emo-calm);
+}
+
+.face-anxious {
+  --fill: var(--emo-anxious);
+}
+
+.face-low {
+  --fill: var(--emo-low);
+}
+
+.face-tired {
+  --fill: var(--emo-tired);
+}
+
+/* ---------- 记录主区：通栏开放区块，不套卡片 ---------- */
+.journal-hero {
+  padding: var(--sp-5) var(--gutter) var(--sp-6);
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.journal-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.journal-hero-head .h1 {
+  margin-top: var(--sp-2);
+}
+
+.journal-hero-head .note {
+  margin-top: var(--sp-2);
+}
+
+.streak {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  color: var(--warn-ink);
+}
+
+.streak-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.streak-unit {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+}
+
+/* ---------- 表情盘：图标本身是完整圆盘，外层只做选中环 ---------- */
+.face-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--sp-6);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity var(--dur-1) var(--ease);
+}
+
+.face:active {
+  opacity: 0.6;
+}
+
+.face-disc {
+  width: var(--sz-4);
+  height: var(--sz-4);
+  border-radius: var(--r-full);
+  border: var(--rule-w-2) solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.face-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-full);
+}
+
+.face-name {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-2);
+}
+
+.face.active .face-disc {
+  border-color: var(--brand);
+}
+
+.face.active .face-name {
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+.journal-cta {
+  margin-top: var(--sp-6);
+}
+
+.journal-foot {
+  margin-top: var(--sp-3);
+  text-align: center;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+/* ---------- 趋势图：view 绘制，坐标系固定 600 × 210 rpx ---------- */
+.chart-avg {
+  flex-shrink: 0;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  font-weight: 600;
+  color: var(--brand-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-wrap {
+  margin-top: var(--sp-2);
+}
+
+.line-chart {
+  position: relative;
+  width: 600rpx;
+  margin: 0 auto;
+}
+
+.chart-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.grid-1 {
+  top: 16rpx;
+}
+
+.grid-2 {
+  top: 104rpx;
+}
+
+.grid-3 {
+  top: 192rpx;
+}
+
+.line-segment {
+  position: absolute;
+  height: var(--rule-w-2);
+  border-radius: var(--r-1);
+  background: var(--brand);
+  transform-origin: left center;
+}
+
+.line-dot {
+  position: absolute;
+  width: var(--sp-2);
+  height: var(--sp-2);
+  margin: calc(var(--sp-2) / -2) 0 0 calc(var(--sp-2) / -2);
+  border-radius: var(--r-full);
+  background: var(--brand);
+  border: var(--rule-w-2) solid var(--paper-1);
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 600rpx;
+  margin: var(--sp-2) auto 0;
+}
+
+.chart-label {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.trend-summary {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+}
+
+.journal-card .stat-row {
+  margin-top: var(--sp-4);
+}
+
+/* 范围切换：下划线标签，不做胶囊组 */
+.range-tabs {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.range-tab {
+  padding-bottom: var(--sp-1);
+  border-bottom: var(--rule-w-2) solid transparent;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+
+.range-tab.active {
+  color: var(--ink-1);
+  font-weight: 600;
+  border-bottom-color: var(--brand);
+}
+
+/* ---------- 情绪分布 ---------- */
+.distribution {
+  margin-top: var(--sp-2);
+}
+
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.dist-row:last-child {
+  margin-bottom: 0;
+}
+
+.dist-name {
+  width: var(--sz-3);
+  flex-shrink: 0;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+}
+
+.dist-track {
+  flex: 1;
+  min-width: 0;
+  height: var(--sp-1);
+  border-radius: var(--r-full);
+  background: var(--paper-3);
+  overflow: hidden;
+}
+
+.dist-fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--fill, var(--brand));
+}
+
+.dist-value {
+  width: var(--sz-3);
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 记录日历：7 列，色块与格子之间留缝 ---------- */
+.heat-week {
+  display: flex;
+  margin-bottom: var(--sp-1);
+}
+
+.heat-weekday {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.heat-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.heat-cell {
+  position: relative;
+  width: calc(100% / 7);
+  height: var(--sz-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heat-cell::before {
+  content: '';
+  position: absolute;
+  left: var(--sp-1);
+  right: var(--sp-1);
+  top: var(--sp-1);
+  bottom: var(--sp-1);
+  border-radius: var(--r-2);
+  border: var(--rule-w) solid transparent;
+  background: var(--heat, transparent);
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.heat-day {
+  position: relative;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-blank::before {
+  background: transparent;
+}
+
+.heat-none {
+  --heat: var(--paper-2);
+}
+
+.heat-1 {
+  --heat: #f2d8cb;
+}
+
+.heat-2 {
+  --heat: #f6e7dc;
+}
+
+.heat-3 {
+  --heat: #f0ede4;
+}
+
+.heat-4 {
+  --heat: #dde8df;
+}
+
+.heat-5 {
+  --heat: #c6dbcc;
+}
+
+.heat-cell.today::before {
+  border-color: var(--brand);
+}
+
+.heat-cell.picked::before {
+  border-color: var(--ink-1);
+}
+
+.heat-cell:active::before {
+  border-color: var(--rule-2);
+}
+
+.heat-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--rule-w) solid var(--rule);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+.heat-detail-date {
+  color: var(--ink-3);
+}
+
+.heat-detail-value {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+/* ---------- 近期记录 ---------- */
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.history-face {
+  width: var(--sz-3);
+  height: var(--sz-3);
+  flex-shrink: 0;
+}
+
+.history-face image {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-full);
+}
+
+.history-time {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.history-tags .tag {
+  height: var(--sz-1);
+  padding: 0 var(--sp-2);
+  margin: 0 0 0 var(--sp-2);
+  font-size: var(--fs-micro);
+}
+
+.history-note {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+}
+
+.history-score {
+  width: var(--sz-4);
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--fs-head);
+  line-height: var(--lh-head);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+}
+
+.score-low {
+  color: var(--danger);
+}
+
+.score-mid {
+  color: var(--warn-ink);
+}
+
+.score-good {
+  color: var(--brand-deep);
+}
+
+/* ---------- 未绑定引导 ---------- */
+.bind-card {
+  margin-top: var(--sp-5);
+  text-align: center;
+}
+
+.bind-btn {
+  margin-top: var(--sp-5);
+}
+
+/* ==================== 记录情绪 ==================== */
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--gutter);
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.record-back {
+  width: var(--ctl-sm);
+  height: var(--ctl-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--rule-w) solid var(--rule-2);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-size: var(--fs-head);
+  line-height: 1;
+}
+
+.record-back:active {
+  background: var(--paper-2);
+}
+
+.record-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.record-cancel {
+  min-width: var(--ctl-sm);
+  text-align: right;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+.record-card {
+  margin-top: var(--sp-5);
+}
+
+.record-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.intensity-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--sp-6);
+}
+
+.intensity-head .form-label {
+  margin: 0;
+}
+
+.intensity-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-head);
+  line-height: var(--lh-head);
+  font-weight: 700;
+  color: var(--brand-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.intensity-slider {
+  margin: var(--sp-3) 0 0;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.relation-head,
+.note-head {
+  margin-top: var(--sp-6);
+}
+
+.relation-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--sp-2);
+}
+
+.relation-chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ctl-sm);
+  padding: 0 var(--sp-4);
+  margin: 0 var(--sp-2) var(--sp-2) 0;
+  border: var(--rule-w) solid var(--rule-2);
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+  line-height: 1;
+  transition: background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.relation-chip:active {
+  background: var(--paper-2);
+}
+
+.relation-chip.active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+.note-box {
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--paper-2);
+  border-radius: var(--r-inset);
+}
+
+.record-textarea {
+  width: 100%;
+  min-height: 176rpx;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-1);
+}
+
+.note-hint {
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: var(--rule-w) solid var(--rule-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.sync-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-top: var(--rule-w) solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.sync-title {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.sync-sub {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+.record-save {
+  margin-top: var(--sp-5);
+}
+
+.record-foot {
+  margin-top: var(--sp-3);
+  text-align: center;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-4);
+}

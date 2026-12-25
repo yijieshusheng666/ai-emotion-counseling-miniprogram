@@ -1,0 +1,120 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+
+spring:
+  application:
+    name: ai-mindcare-web
+  datasource:
+    url: jdbc:h2:file:./data/mindcare;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE;NON_KEYWORDS=USER
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mindcare:
+  # 应用层字段加密密钥文件，与数据库文件分离存放；首次启动自动生成
+  encryption:
+    key-path: ./keys/master.key
+  # 危机资源卡片内容（机构可在配置中替换）
+  crisis:
+    hotline: "12356（全国心理援助热线）"
+    campus-address: "校心理健康中心（学生活动中心 3 层）"
+    campus-phone: "校内值班电话 400-000-0000（示例）"
+    emergency: "如情况紧急，请立即前往就近公立医院急诊科，或拨打 120"
+  # 风险规则配置
+  risk:
+    # 高危关键词：命中即判定高危（规则层，先于模型）
+    high-keywords:
+      - 自杀
+      - 自尽
+      - 想死
+      - 去死
+      - 不想活
+      - 结束生命
+      - 轻生
+      - 割腕
+      - 跳楼
+      - 上吊
+      - 烧炭
+      - 吞药
+      - 安眠药
+      - 自残
+      - 自伤
+      - 伤害自己
+      - 割自己
+      - 杀人
+      - 捅人
+      - 砍人
+      - 杀了他
+      - 同归于尽
+      - 报复社会
+    # 中危表达：隐喻、无望感、长期低落，由语义规则判定
+    medium-keywords:
+      - 绝望
+      - 没有希望
+      - 看不到希望
+      - 撑不下去
+      - 撑不住
+      - 熬不下去
+      - 一了百了
+      - 我是负担
+      - 累赘
+      - 没人需要我
+      - 不想醒
+      - 活够了
+      - 想消失
+      - 解脱
+  # 引导话题（FR-01-06）
+  topics:
+    - title: 最近的压力
+      prompt: 最近有一件事一直压在我心里，我想说说。
+    - title: 睡眠困扰
+      prompt: 我最近睡不好，晚上总是很难入睡。
+    - title: 人际关系
+      prompt: 我和身边人的相处让我有点难受，不知道怎么说。
+    - title: 学业焦虑
+      prompt: 学业上的事情让我很焦虑，总觉得自己跟不上。
+  # 预约提醒（FR-04-04）
+  reminder:
+    hours-before: [24, 2]
+  # 预约超时规则（流程说明）
+  appointment:
+    accept-timeout-hours: 24
+    auto-cancel-hours: 48
+    cancel-free-hours: 24
+    restriction-days: 7
+    late-cancel-limit: 3
+    late-cancel-window-days: 30
+  note:
+    # 机构配置：是否向来访者开放本人纪要摘要
+    user-summary-visible: true
+  wechat:
+    # 小程序登录：配置后启用 /api/auth/wechat；未配置时小程序回落为匿名设备会话
+    app-id: ${WECHAT_APP_ID:}
+    app-secret: ${WECHAT_APP_SECRET:}
+
+logging:
+  level:
+    root: INFO
+    com.aimindcare: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"

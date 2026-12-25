@@ -1,0 +1,9 @@
+{
+  "desc": "AI 心理陪伴与咨询预约",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

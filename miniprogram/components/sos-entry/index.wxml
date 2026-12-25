@@ -1,0 +1,39 @@
+<view class="sos {{mode === 'inline' ? 'sos-inline' : 'sos-fab'}}" bindtap="open">
+  <image class="sos-icon" src="/images/icons/ic-phone-danger.png" />
+  <text class="sos-label">求助</text>
+</view>
+
+<view wx:if="{{visible}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">需要有人陪你聊聊吗？</view>
+    <view class="sheet-sub">
+      如果你此刻很难受，或者有伤害自己的念头，请先联系下面的人。你不必一个人扛着。
+    </view>
+
+    <view class="sos-resource">
+      <view class="sos-resource-main">
+        <view class="sos-resource-name">全国心理援助热线</view>
+        <view class="sos-resource-desc">24 小时有人接听，免费</view>
+      </view>
+      <view class="sos-resource-num">12356</view>
+    </view>
+
+    <view class="sos-resource">
+      <view class="sos-resource-main">
+        <view class="sos-resource-name">急救</view>
+        <view class="sos-resource-desc">身体已经受到伤害时拨打</view>
+      </view>
+      <view class="sos-resource-num">120</view>
+    </view>
+
+    <view class="sos-actions">
+      <button class="btn btn-danger btn-block" data-phone="12356" bindtap="call">拨打 12356</button>
+      <view class="sos-secondary">
+        <button class="btn btn-ghost btn-sm" bindtap="goCounselors">找咨询师</button>
+        <button class="btn btn-outline btn-sm" bindtap="close">先不用</button>
+      </view>
+    </view>
+  </view>
+</view>

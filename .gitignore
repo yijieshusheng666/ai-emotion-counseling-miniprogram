@@ -1,0 +1,27 @@
+target/
+data/
+keys/
+logs/
+run.log
+app.log
+*.log
+*.h2.db
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- 临时文件与工作区数据 ----
+.workbuddy/
+.tmp-icongen/
+.dumate/
+project.private.config.json
+miniprogram/project.private.config.json

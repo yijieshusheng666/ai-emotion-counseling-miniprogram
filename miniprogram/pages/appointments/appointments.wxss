@@ -1,0 +1,146 @@
+/* ---------- 顶部概览 ---------- */
+.appt-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--gutter) var(--sp-5);
+}
+
+.appt-count {
+  flex-shrink: 0;
+  height: var(--ctl-sm);
+  padding: 0 var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-full);
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-scroll {
+  width: 100%;
+  white-space: nowrap;
+  padding-left: var(--gutter);
+  margin-bottom: var(--sp-4);
+}
+
+/* ---------- 预约卡片 ---------- */
+.appt-head {
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.appt-person {
+  min-width: 0;
+  margin-left: var(--sp-3);
+}
+
+.appt-name {
+  font-size: var(--fs-head);
+  line-height: var(--lh-head);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.appt-title {
+  margin-left: var(--sp-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.appt-slot {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--brand-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.appt-demand {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.appt-label {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.appt-demand-text {
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+}
+
+.appt-reason {
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-inset);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+}
+
+.consent-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.consent-title {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.consent-sub {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.appt-foot {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.appt-created {
+  display: block;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-4);
+}
+
+.appt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+/* ---------- 未绑定 / 空态 ---------- */
+.bind-card {
+  margin-top: var(--sp-5);
+  text-align: center;
+}
+
+.bind-btn,
+.empty-btn {
+  margin-top: var(--sp-5);
+}

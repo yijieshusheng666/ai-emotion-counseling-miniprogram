@@ -1,0 +1,148 @@
+<view class="page page-with-bar">
+  <view wx:if="{{loading}}" class="loading-box">正在加载咨询师信息…</view>
+
+  <view wx:elif="{{error}}" class="error-box">
+    <view class="empty-icon-box danger">
+      <image src="/images/icons/ic-alert-danger.png" />
+    </view>
+    <view class="empty-title">加载失败</view>
+    <view class="empty-text">{{error}}</view>
+    <button class="btn btn-primary btn-sm retry-btn" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="card profile-card">
+      <view class="row profile-top">
+        <view class="avatar avatar-lg">{{counselor.avatarText}}</view>
+        <view class="grow profile-info">
+          <view class="profile-name">{{counselor.name}}</view>
+          <view class="profile-title">{{counselor.title}}</view>
+          <view class="tag-row">
+            <text wx:for="{{counselor.expertise}}" wx:for-item="tag" wx:key="*this" class="tag tag-soft">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="method-row">
+        <text class="note">咨询方式</text>
+        <text wx:for="{{counselor.methods}}" wx:for-item="method" wx:key="*this" class="method">{{method}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!bound}}" class="notice notice-warn">
+      <view class="row between">
+        <view class="grow">预约前需要先绑定一个昵称。</view>
+        <view class="link" bindtap="goBind">去绑定 ›</view>
+      </view>
+    </view>
+
+    <view wx:if="{{counselor.intro}}" class="card">
+      <view class="h3">咨询师简介</view>
+      <view class="bio-text">{{counselor.intro}}</view>
+    </view>
+
+    <view wx:if="{{counselor.training}}" class="card">
+      <view class="h3">受训背景</view>
+      <view class="bio-text">{{counselor.training}}</view>
+    </view>
+
+    <view wx:if="{{counselor.approach}}" class="card">
+      <view class="h3">咨询取向</view>
+      <view class="bio-text">{{counselor.approach}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="h2">选择时段</view>
+        <text class="note">可预约时段</text>
+      </view>
+
+      <view wx:if="{{slotGroups.length === 0}}" class="empty">
+        <view class="empty-icon-box">
+          <image src="/images/icons/ic-clock-aux.png" />
+        </view>
+        <view class="empty-title">暂时没有可约时段</view>
+        <view class="empty-text">可以稍后再看看，或返回列表选择其他咨询师。</view>
+      </view>
+
+      <view wx:for="{{slotGroups}}" wx:key="date" class="slot-group">
+        <view class="slot-date">
+          <text class="slot-date-main">{{item.label}}</text>
+          <text class="slot-weekday">{{item.weekday}}</text>
+        </view>
+        <view class="slot-grid">
+          <view
+            wx:for="{{item.slots}}"
+            wx:for-item="slot"
+            wx:key="id"
+            class="slot {{slot.selected ? 'active' : ''}}"
+            data-id="{{slot.id}}"
+            bindtap="selectSlot"
+          >
+            <text class="slot-time">{{slot.start}} - {{slot.end}}</text>
+            <text class="slot-left">余 {{slot.capacity - slot.booked}} 位</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="h2">想聊些什么</view>
+        <text class="note">{{demand.length}}/200</text>
+      </view>
+      <textarea
+        class="textarea"
+        value="{{demand}}"
+        maxlength="200"
+        placeholder="可以简单写下最近困扰你的事情，咨询师会提前了解（选填）"
+        placeholder-class="placeholder"
+        bindinput="onDemand"
+      />
+      <view class="privacy-note">诉求内容仅咨询师与你在预约流程中可见；情绪摘要需要你另行授权。</view>
+    </view>
+  </block>
+</view>
+
+<view class="bottom-bar">
+  <view class="bottom-info">
+    <view wx:if="{{selectedSlot}}" class="selected-text">已选 {{selectedText}}</view>
+    <view wx:else class="selected-text muted">请选择一个可约时段</view>
+  </view>
+  <button
+    class="btn btn-primary confirm-btn"
+    disabled="{{submitting}}"
+    bindtap="submit"
+  >{{bound ? '提交预约' : '绑定后预约'}}</button>
+</view>
+
+<view wx:if="{{confirming}}">
+  <view class="mask" bindtap="closeConfirm"></view>
+  <view class="modal">
+    <view class="modal-box">
+      <view class="modal-title">确认预约</view>
+      <view class="summary-list">
+        <view class="summary-row">
+          <text class="summary-label">咨询师</text>
+          <text class="summary-value">{{counselor.name}} · {{counselor.title}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="summary-label">时间</text>
+          <text class="summary-value">{{selectedText}}</text>
+        </view>
+        <view wx:if="{{methodsText}}" class="summary-row">
+          <text class="summary-label">咨询方式</text>
+          <text class="summary-value">{{methodsText}}</text>
+        </view>
+        <view wx:if="{{demand}}" class="summary-row">
+          <text class="summary-label">我的诉求</text>
+          <text class="summary-value">{{demand}}</text>
+        </view>
+      </view>
+      <view class="modal-text">提交后咨询师会在 24 小时内受理，结果会通过站内通知告诉你。</view>
+      <view class="modal-actions">
+        <button class="btn btn-outline" bindtap="closeConfirm">再想想</button>
+        <button class="btn btn-primary" loading="{{submitting}}" bindtap="confirmSubmit">确认提交</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "情绪日记",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "sos-entry": "/components/sos-entry/index"
+  }
+}

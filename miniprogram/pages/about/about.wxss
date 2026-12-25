@@ -1,0 +1,92 @@
+/* ---------- 头部 ---------- */
+.about-hero {
+  padding: var(--sp-7) var(--gutter) var(--sp-6);
+  text-align: center;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.about-badge {
+  width: var(--sz-4);
+  height: var(--sz-4);
+  margin: 0 auto var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-badge-ico {
+  width: var(--sz-2);
+  height: var(--sz-2);
+}
+
+.about-hero .h1 {
+  letter-spacing: 2rpx;
+}
+
+.about-sub {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--ink-3);
+}
+
+.about-version {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 正文 ---------- */
+.about-text {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+.about-text.small {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+/* ---------- 紧急支持 ---------- */
+.emergency-card {
+  border-color: var(--danger-line);
+}
+
+.call-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--paper-2);
+  border-radius: var(--r-inset);
+}
+
+.call-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.call-title {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  color: var(--ink-3);
+}
+
+.call-number {
+  margin-top: var(--sp-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}

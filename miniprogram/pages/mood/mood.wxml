@@ -1,0 +1,263 @@
+<view class="page page-with-fab">
+  <view wx:if="{{loading}}" class="loading-box">正在整理你的情绪记录…</view>
+
+  <block wx:else>
+    <view wx:if="{{!bound}}" class="card bind-card">
+      <view class="empty-icon-box"><image src="/images/icons/ic-face-happy.png" /></view>
+      <view class="empty-title">绑定后可以记录情绪</view>
+      <view class="empty-text">绑定一个昵称后，就可以记录情绪日记并查看周/月趋势。真实姓名和手机号可以稍后填写。</view>
+      <button class="btn btn-primary bind-btn" bindtap="goBind">绑定身份</button>
+    </view>
+
+    <block wx:else>
+      <!-- 情绪日记 -->
+      <view wx:if="{{mode === 'journal'}}" class="grow">
+        <view class="journal-hero">
+          <view class="journal-hero-head">
+            <view class="grow">
+              <view class="kicker">情绪日记 · {{todayText}}</view>
+              <view class="h1">今天感觉怎么样？</view>
+              <view class="note">没有标准答案，按第一感觉选一个就好。</view>
+            </view>
+            <view wx:if="{{streak > 0}}" class="streak">
+              <text class="streak-num">{{streak}}</text>
+              <text class="streak-unit">天连续</text>
+            </view>
+          </view>
+
+          <view class="face-row">
+            <view
+              wx:for="{{tagOptions}}"
+              wx:key="name"
+              class="face {{item.tone}}"
+              data-name="{{item.name}}"
+              bindtap="openRecord"
+            >
+              <view class="face-disc"><image class="face-icon" src="{{item.icon}}" /></view>
+              <text class="face-name">{{item.name}}</text>
+            </view>
+          </view>
+
+          <button class="btn btn-primary btn-block journal-cta" bindtap="openRecord">记录此刻情绪</button>
+          <view class="journal-foot">轻轻记下，也是一种照顾自己</view>
+        </view>
+
+        <view class="card journal-card">
+          <view class="section-head">
+            <view class="h2">本周情绪趋势</view>
+            <view class="chart-avg">平均 {{avgText}} 分</view>
+          </view>
+
+          <view wx:if="{{trend && trend.recordedDays > 0}}" class="chart-wrap">
+            <view class="line-chart" style="height: {{line.height}}rpx;">
+              <view class="chart-grid grid-1"></view>
+              <view class="chart-grid grid-2"></view>
+              <view class="chart-grid grid-3"></view>
+              <view
+                wx:for="{{line.segments}}"
+                wx:key="date"
+                class="line-segment"
+                style="left: {{item.x}}rpx; top: {{item.y}}rpx; width: {{item.len}}rpx; transform: rotate({{item.angle}}deg);"
+              ></view>
+              <view
+                wx:for="{{line.dots}}"
+                wx:key="date"
+                class="line-dot"
+                style="left: {{item.x}}rpx; top: {{item.y}}rpx;"
+              ></view>
+            </view>
+            <view class="chart-labels">
+              <text wx:for="{{points}}" wx:key="date" class="chart-label">{{item.label}}</text>
+            </view>
+          </view>
+          <view wx:else class="empty">
+            <view class="empty-title">这周还没有记录</view>
+            <view class="empty-text">记录一次后，这里会画出你的情绪曲线。</view>
+          </view>
+
+          <view class="trend-summary">{{trend.summary || '记录几天后，会在这里看到情绪的变化。'}}</view>
+          <view class="stat-row">
+            <view class="stat">
+              <view class="stat-value">{{trend.recordedDays || 0}}</view>
+              <view class="stat-label">记录天数</view>
+            </view>
+            <view class="stat">
+              <view class="stat-value">{{trend.lowDays || 0}}</view>
+              <view class="stat-label">较低天数</view>
+            </view>
+            <view class="stat">
+              <view class="stat-value">{{trend.fluctuation || 0}}</view>
+              <view class="stat-label">波动幅度</view>
+            </view>
+          </view>
+          <view class="range-tabs">
+            <view class="range-tab {{range === 'week' ? 'active' : ''}}" data-range="week" bindtap="switchRange">本周</view>
+            <view class="range-tab {{range === 'month' ? 'active' : ''}}" data-range="month" bindtap="switchRange">近 30 天</view>
+          </view>
+        </view>
+
+        <view class="card journal-card">
+          <view class="section-head">
+            <view class="h2">近 30 天情绪分布</view>
+            <text class="note">共 {{history.length}} 次记录</text>
+          </view>
+          <view wx:if="{{history.length}}" class="distribution">
+            <view wx:for="{{distribution}}" wx:key="name" class="dist-row">
+              <text class="dist-name">{{item.name}}</text>
+              <view class="dist-track">
+                <view class="dist-fill {{item.tone}}" style="width: {{item.percent}}%"></view>
+              </view>
+              <text class="dist-value">{{item.percent}}%</text>
+            </view>
+          </view>
+          <view wx:else class="empty">
+            <view class="empty-title">还没有可统计的情绪</view>
+            <view class="empty-text">每一次记录，都会让这里更接近真实的你。</view>
+          </view>
+        </view>
+
+        <view wx:if="{{heat.length}}" class="card journal-card">
+          <view class="section-head">
+            <view class="h2">近 30 天记录日历</view>
+            <text class="note">点一天看分值</text>
+          </view>
+          <view class="heat-week">
+            <text wx:for="{{['一','二','三','四','五','六','日']}}" wx:key="*this" class="heat-weekday">{{item}}</text>
+          </view>
+          <view class="heat-grid">
+            <view
+              wx:for="{{heat}}"
+              wx:key="date"
+              class="heat-cell {{item.empty ? 'heat-blank' : item.levelClass}} {{item.isToday ? 'today' : ''}} {{pickedDay && pickedDay.date === item.date ? 'picked' : ''}}"
+              data-date="{{item.date}}"
+              bindtap="pickDay"
+            >
+              <text wx:if="{{!item.empty}}" class="heat-day">{{item.day}}</text>
+            </view>
+          </view>
+          <view wx:if="{{pickedDay}}" class="heat-detail">
+            <text class="heat-detail-date">{{pickedDay.date}}</text>
+            <text wx:if="{{pickedDay.avg === null}}" class="heat-detail-value">这天没有记录</text>
+            <text wx:else class="heat-detail-value">平均 {{pickedDay.avg}} 分</text>
+          </view>
+        </view>
+
+        <view class="card journal-card">
+          <view class="section-head">
+            <view class="h2">近期情绪</view>
+            <text class="note">{{history.length}} 条</text>
+          </view>
+          <view wx:if="{{history.length === 0}}" class="empty">
+            <view class="empty-title">还没有情绪记录</view>
+            <view class="empty-text">记录一次后，这里会显示分数、感受和备注。</view>
+          </view>
+          <view wx:for="{{history}}" wx:key="id" class="history-item">
+            <view class="history-face {{item.faceTone}}"><image src="{{item.faceIcon}}" /></view>
+            <view class="grow">
+              <view class="row between">
+                <view class="history-time">{{item.timeLabel}}</view>
+                <view class="history-tags">
+                  <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text>
+                </view>
+              </view>
+              <view wx:if="{{item.note}}" class="history-note">{{item.note}}</view>
+            </view>
+            <view class="history-score {{item.scoreClass}}">{{item.score}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 记录情绪 -->
+      <view wx:else class="grow">
+        <view class="record-head">
+          <view class="record-back" bindtap="closeRecord">‹</view>
+          <view class="record-title">记录情绪</view>
+          <view class="record-cancel" bindtap="closeRecord">取消</view>
+        </view>
+
+        <view class="card record-card">
+          <view class="record-card-head">
+            <view class="h2">此刻心情</view>
+            <view class="note">{{recordDateText}}</view>
+          </view>
+
+          <view class="face-row">
+            <view
+              wx:for="{{tagOptions}}"
+              wx:key="name"
+              class="face {{item.tone}} {{item.selected ? 'active' : ''}}"
+              data-name="{{item.name}}"
+              bindtap="toggleTag"
+            >
+              <view class="face-disc"><image class="face-icon" src="{{item.icon}}" /></view>
+              <text class="face-name">{{item.name}}</text>
+            </view>
+          </view>
+
+          <view class="intensity-head">
+            <text class="form-label">强度</text>
+            <text class="intensity-value">{{intensity}} / 10</text>
+          </view>
+          <slider
+            class="intensity-slider"
+            min="0"
+            max="10"
+            step="1"
+            value="{{intensity}}"
+            activeColor="#3F6B58"
+            backgroundColor="#E1DACB"
+            block-size="22"
+            bindchanging="onIntensityChanging"
+            bindchange="onIntensityChange"
+          />
+          <view class="slider-labels"><text>轻微</text><text>明显</text></view>
+
+          <view class="section-head relation-head">
+            <view class="h2">和什么有关</view>
+            <text class="note">可多选</text>
+          </view>
+          <view class="relation-row">
+            <view
+              wx:for="{{relationOptions}}"
+              wx:key="name"
+              class="relation-chip {{item.selected ? 'active' : ''}}"
+              data-name="{{item.name}}"
+              bindtap="toggleRelation"
+            >{{item.name}}</view>
+          </view>
+
+          <view class="section-head note-head">
+            <view class="h2">写下此刻</view>
+            <text class="note">{{noteLength}}/200</text>
+          </view>
+          <view class="note-box">
+            <textarea
+              class="record-textarea"
+              value="{{note}}"
+              maxlength="200"
+              placeholder="开会时突然觉得很累，肩颈一直绷着。回家路上不想说话，心里有点空落落的。"
+              placeholder-class="placeholder"
+              bindinput="onNote"
+            />
+            <view class="note-hint">写下具体事件和身体感受，更容易发现规律</view>
+          </view>
+
+          <view class="sync-row">
+            <view class="grow">
+              <view class="sync-title">同步给陪伴</view>
+              <view class="sync-sub">下次对话时，AI 会参考此刻的状态</view>
+            </view>
+            <switch checked="{{syncCompanion}}" bindchange="toggleSync" color="#3F6B58" />
+          </view>
+
+          <button class="btn btn-primary btn-block record-save" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+            保存记录
+          </button>
+          <view class="record-foot">记录会保存在你的账户里，可随时在“我的”中删除。</view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <sos-entry />
+</view>

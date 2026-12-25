@@ -1,0 +1,128 @@
+<view class="page page-with-fab">
+  <view wx:if="{{loading}}" class="loading-box">正在加载个人信息…</view>
+
+  <block wx:else>
+    <view class="profile-card card">
+      <view class="profile-top row">
+        <view class="avatar avatar-lg">
+          <image wx:if="{{!bound}}" class="img-icon-lg" src="/images/icons/ic-user-ink.png" />
+          <text wx:else>{{initials}}</text>
+        </view>
+        <view class="grow profile-info">
+          <view class="profile-name-row">
+            <text class="profile-name">{{bound ? me.nickname : '匿名来访者'}}</text>
+            <text class="bound-tag {{bound ? 'bound' : ''}} {{justBound ? 'pop' : ''}}">{{bound ? '已绑定' : '未绑定'}}</text>
+          </view>
+          <view class="profile-sub">
+            <text wx:if="{{bound && phoneMasked}}">{{phoneMasked}}</text>
+            <text wx:elif="{{bound}}">真实姓名与手机号未填写</text>
+            <text wx:else>绑定后可预约咨询、记录情绪</text>
+          </view>
+        </view>
+      </view>
+      <button wx:if="{{!bound}}" class="btn btn-primary bind-btn" bindtap="goBind">绑定</button>
+
+      <view class="stat-row">
+        <view class="stat" bindtap="goAppointments">
+          <view class="stat-value">{{stats.appointments}}</view>
+          <view class="stat-label">预约</view>
+        </view>
+        <view class="stat" bindtap="goMood">
+          <view class="stat-value">{{stats.moods}}</view>
+          <view class="stat-label">情绪记录</view>
+        </view>
+        <view class="stat" bindtap="goNotifications">
+          <view class="stat-value">{{stats.unread}}</view>
+          <view class="stat-label">未读通知</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{nextAppointment}}" class="next-card" bindtap="goAppointments">
+      <view class="next-head">
+        <view class="next-label">最近预约</view>
+        <view class="next-right">
+          <text class="status {{nextAppointment.statusClass}}">{{nextAppointment.statusLabel}}</text>
+          <text class="chev">›</text>
+        </view>
+      </view>
+      <view class="next-main">{{nextAppointment.slotText}}</view>
+      <view class="next-sub">{{nextAppointment.counselorName}} · {{nextAppointment.counselorTitle}}</view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-title">服务</view>
+      <view class="list">
+        <view class="list-row" bindtap="goAppointments">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-calendar-primary.png" /></view>
+          <view class="grow">我的预约</view>
+          <text class="chev">›</text>
+        </view>
+        <view class="list-row" bindtap="goMood">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-heart-primary.png" /></view>
+          <view class="grow">情绪日记</view>
+          <text class="chev">›</text>
+        </view>
+        <view class="list-row" bindtap="goNotifications">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-bell-primary.png" /></view>
+          <view class="grow">消息通知</view>
+          <view wx:if="{{stats.unread > 0}}" class="badge">{{stats.unread > 99 ? '99+' : stats.unread}}</view>
+          <text class="chev">›</text>
+        </view>
+        <view class="list-row" bindtap="goConsents">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-shield-primary.png" /></view>
+          <view class="grow">我的授权</view>
+          <text class="chev">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-title">数据与隐私</view>
+      <view class="list">
+        <view class="list-row" bindtap="exportData">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-download-primary.png" /></view>
+          <view class="grow">
+            <view>导出我的数据</view>
+            <view class="sub">复制为文本，便于保存</view>
+          </view>
+          <text class="chev">›</text>
+        </view>
+        <view class="list-row danger" bindtap="deleteData">
+          <view class="menu-icon danger-icon"><image class="img-icon" src="/images/icons/ic-trash-danger.png" /></view>
+          <view class="grow">
+            <view>删除我的全部数据</view>
+            <view class="sub">对话、情绪与预约关联将删除</view>
+          </view>
+          <text class="chev">›</text>
+        </view>
+        <view class="list-row" bindtap="goAbout">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-info-primary.png" /></view>
+          <view class="grow">关于与隐私</view>
+          <text class="chev">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-title">工作人员</view>
+      <view class="list">
+        <view class="list-row" bindtap="openStaff">
+          <view class="menu-icon"><image class="img-icon" src="/images/icons/ic-briefcase-primary.png" /></view>
+          <view class="grow">
+            <view>工作人员端（Web）</view>
+            <view class="sub">咨询师、危机专员与管理员使用</view>
+          </view>
+          <text class="chev">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot-note">
+      <view>AI-MINDCARE · v{{version}}</view>
+      <view>AI 陪伴不能替代专业诊断。如有紧急危险，请拨打 120 或心理援助热线 12356。</view>
+    </view>
+  </block>
+
+  <sos-entry />
+</view>
